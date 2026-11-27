@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna | Developer Portfolio</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: rgb(0, 0, 33);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Glassmorphic Navbar */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgba(15, 15, 61, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(156, 151, 241, 0.2);
+        }
+
+        .left {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff, rgb(167, 98, 231));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: rgb(167, 98, 231);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: rgb(166, 166, 245);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        main hr {
+            border: 0;
+            background: linear-gradient(90deg, transparent, #9c97f1, transparent);
+            height: 1.5px;
+            margin: 60px 84px;
+        }
+
+        /* Hero Section */
+        .firstsection {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 100px 0;
+            padding: 0 5vw;
+        }
+
+        .firstsection > div {
+            width: 40%;
+        }
+
+        .leftsection {
+            font-size: 2.6rem;
+            line-height: 1.3;
+        }
+
+        .buttons {
+            margin-top: 35px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: rgb(30, 33, 107);
+            color: white;
+            border: 2px solid rgb(167, 98, 231);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: rgb(167, 98, 231);
+            color: #000021;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(167, 98, 231, 0.4);
+        }
+
+        .rightsection img {
+            width: 85%;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(167, 98, 231, 0.25));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .purple {
+            color: rgb(167, 98, 231);
+            font-weight: 700;
+        }
+
+        .text-gray {
+            color: #a0a0c0;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        #element {
+            color: rgb(167, 98, 231);
+            font-weight: 700;
+        }
+
+        /* Work Experience Timeline Section */
+        .secondsection {
+            max-width: 80vw;
+            margin: auto;
+            min-height: 65vh;
+        }
+
+        .secondsection h1 {
+            font-size: 2rem;
+            margin-top: 5px;
+        }
+
+        .secondsection .box {
+            background: #9c97f1;
+            width: 80vw;
+            height: 2px;
+            margin: 70px 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .secondsection .vertical {
+            height: 93px;
+            width: 1px;
+            background-color: #9c97f1;
+        }
+
+        .image-top {
+            width: 32px;
+            position: relative;
+            top: -38px;
+            left: -15px;
+            background: rgb(0, 0, 33);
+            border-radius: 50%;
+            padding: 3px;
+            border: 1px solid #9c97f1;
+        }
+
+        .vertical-title {
+            position: relative;
+            top: 65px;
+            width: 180px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: rgb(167, 98, 231);
+        }
+
+        .vertical-desc {
+            position: relative;
+            top: 75px;
+            color: #b8b8d1;
+            width: 180px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        /* Projects Grid Section */
+        .projects-section {
+            max-width: 80vw;
+            margin: 60px auto 100px auto;
+        }
+
+        .projects-section h1 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: rgba(15, 15, 61, 0.7);
+            border: 1px solid rgba(156, 151, 241, 0.25);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgb(167, 98, 231);
+            box-shadow: 0 10px 25px rgba(167, 98, 231, 0.2);
+        }
+
+        .project-card h3 {
+            color: rgb(167, 98, 231);
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #b8b8d1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(167, 98, 231, 0.15);
+            color: rgb(196, 148, 241);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 6px;
+        }
+
+        footer {
+            background-color: rgb(10, 10, 42);
+            text-align: center;
+            padding: 30px;
+            color: #8888aa;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(156, 151, 241, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">Krishna's Portfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="firstsection" id="home">
+            <div class="leftsection">
+                Hi, My name is <span class="purple">Krishna</span>
+                <div>and I am a </div>
+                <span id="element"></span>
+                <div class="buttons">
+                    <a href="#" class="btn btn-primary">Download Resume</a>
+                    <a href="https://github.com/krishna-0503" target="_blank" class="btn">Visit GitHub</a>
+                </div>
+            </div>
+            <div class="rightsection">
+                <img src="pg.png.png" alt="Developer Illustration">
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Fixed Timeline Section -->
+        <section class="secondsection" id="experience">
+            <span class="text-gray">What I have done so far</span>
+            <h1>Work Experience & Journey</h1>
+            <div class="box">
+                <div class="vertical">
+                    <img class="image-top" src="developer.png" alt="icon">
+                    <div class="vertical-title">HTML & CSS Developer</div>
+                    <div class="vertical-desc">
+                        Built responsive layouts, landing pages, and modern web interfaces using semantic HTML5 and CSS3.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <img class="image-top" src="developer.png" alt="icon">
+                    <div class="vertical-title">JavaScript Learner</div>
+                    <div class="vertical-desc">
+                        Created interactive web apps, DOM animations, and integrated dynamic libraries like Typed.js.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <img class="image-top" src="developer.png" alt="icon">
+                    <div class="vertical-title">Frontend Projects</div>
+                    <div class="vertical-desc">
+                        Developed personal portfolio websites and UI clones with clean, maintainable code.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <img class="image-top" src="developer.png" alt="icon">
+                    <div class="vertical-title">Open Source & Git</div>
+                    <div class="vertical-desc">
+                        Managing code repositories, version control, and deploying static websites online.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- New Projects Section -->
+        <section class="projects-section" id="projects">
+            <span class="text-gray">My Recent Work</span>
+            <h1>Featured Projects</h1>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Personal Portfolio</h3>
+                    <p>A dark-themed responsive developer portfolio featuring smooth typing animations and timeline layouts.</p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">Typed.js</span>
+                </div>
+                <div class="project-card">
+                    <h3>Weather Dashboard</h3>
+                    <p>Real-time weather checking app that fetches live temperature, humidity, and wind data via API.</p>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">API</span>
+                    <span class="tag">CSS Grid</span>
+                </div>
+                <div class="project-card">
+                    <h3>Task Manager App</h3>
+                    <p>A clean productivity tracker with local storage support to organize daily study and coding goals.</p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">JS</span>
+                    <span class="tag">LocalStorage</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>Designed & Built by Krishna | &copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['Student.', 'Web Developer.', 'Problem Solver.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true
+        });
+    </script>
+</body>
+
+</html>
